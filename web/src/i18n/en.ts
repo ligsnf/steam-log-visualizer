@@ -54,7 +54,8 @@ export default {
   processingSessions: 'Processing sessions...',
   processingLogs: 'Processing logs...',
   // Alerts
-  alertSelectLogs: 'Please select connection_log.txt and content_log.txt first',
+  alertSelectLogs: (received: string, missing: string) =>
+    `Need connection_log.txt and content_log.txt.\nReceived: ${received}\nMissing: ${missing}`,
   alertParseFailed: (m: string) => `Parse failed: ${m}`,
   // Star map
   starMapTitle: 'Steam Star Map',

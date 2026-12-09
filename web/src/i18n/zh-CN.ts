@@ -53,7 +53,8 @@ export default {
   processingSessions: '正在处理会话…',
   processingLogs: '正在解析日志…',
   // Alerts
-  alertSelectLogs: '请先选择 connection_log.txt 和 content_log.txt',
+  alertSelectLogs: (received: string, missing: string) =>
+    `需要 connection_log.txt 和 content_log.txt。\n已选：${received}\n缺少：${missing}`,
   alertParseFailed: (m: string) => `解析失败：${m}`,
   // Star map
   starMapTitle: 'Steam 星图',

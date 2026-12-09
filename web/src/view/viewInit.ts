@@ -93,6 +93,7 @@ export function registerUIEvents(params: {
   const assignLogsFromFiles = (fileList: FileList | File[]) => {
     const files = Array.from(fileList || []);
     if (!files.length) return;
+    const received = files.map((f) => f.name).join(', ');
     const pick = (match: (file: File) => boolean) => {
       const index = files.findIndex(match);
       if (index === -1) return null;
@@ -106,6 +107,18 @@ export function registerUIEvents(params: {
       pick((f) => f.name.toLowerCase() === 'content_log.txt') || pick((f) => isCont(f.name));
     if (connection) setInputFile(connLog, connection);
     if (content) setInputFile(contLog, content);
+    const hasBoth = Boolean(connLog.files?.[0] && contLog.files?.[0]);
+    // Unmatched names (or only one of the two logs) used to no-op with zero feedback.
+    if (!hasBoth) {
+      const missing = [
+        !connLog.files?.[0] ? 'connection_log.txt' : '',
+        !contLog.files?.[0] ? 'content_log.txt' : '',
+      ]
+        .filter(Boolean)
+        .join(', ');
+      alert(i18n.t('alertSelectLogs', received || '(none)', missing));
+      return;
+    }
     maybeAutoParse();
   };
 

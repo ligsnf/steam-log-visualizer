@@ -165,7 +165,10 @@ async function handleParse() {
   const f1 = connLog.files && connLog.files[0];
   const f2 = contLog.files && contLog.files[0];
   if (!f1 || !f2) {
-    alert(i18n.t('alertSelectLogs'));
+    const missing = [!f1 ? 'connection_log.txt' : '', !f2 ? 'content_log.txt' : '']
+      .filter(Boolean)
+      .join(', ');
+    alert(i18n.t('alertSelectLogs', '(none)', missing));
     return;
   }
   try {
