@@ -2,14 +2,15 @@ let _cache: Record<string, string> | null = null;
 let _pendingLoad: Promise<Record<string, string>> | null = null;
 
 const PUBLIC_APP_LIST_PATH = 'data/applist.min.json';
+const PUBLIC_APP_LIST_EXTRA_PATH = 'data/applist.extra.json';
 
-function resolveBundledAppListUrl() {
+function resolvePublicDataUrl(path: string) {
   const base = (import.meta.env.BASE_URL || '/').trim();
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   if (typeof window !== 'undefined') {
-    return new URL(PUBLIC_APP_LIST_PATH, new URL(normalizedBase, window.location.href)).href;
+    return new URL(path, new URL(normalizedBase, window.location.href)).href;
   }
-  return `${normalizedBase}${PUBLIC_APP_LIST_PATH}`;
+  return `${normalizedBase}${path}`;
 }
 
 function normalize(json: any) {
@@ -28,11 +29,24 @@ function normalize(json: any) {
   return {} as Record<string, string>;
 }
 
+async function loadExtraOverrides() {
+  try {
+    const extraUrl = resolvePublicDataUrl(PUBLIC_APP_LIST_EXTRA_PATH);
+    const r = await fetch(extraUrl, { cache: 'force-cache' });
+    if (!r.ok) return {} as Record<string, string>;
+    const j = await r.json();
+    if (j && typeof j === 'object' && !Array.isArray(j)) return j as Record<string, string>;
+  } catch (err) {
+    console.warn('applist.extra.json load failed', err);
+  }
+  return {} as Record<string, string>;
+}
+
 export async function loadAppList(url?: string) {
   if (_cache) return _cache;
   if (_pendingLoad) return _pendingLoad;
 
-  const targetUrl = url || resolveBundledAppListUrl();
+  const targetUrl = url || resolvePublicDataUrl(PUBLIC_APP_LIST_PATH);
 
   _pendingLoad = (async () => {
     const r = await fetch(targetUrl, { cache: 'force-cache' });
@@ -45,7 +59,7 @@ export async function loadAppList(url?: string) {
       );
     }
     const j = await r.json();
-    _cache = normalize(j);
+    _cache = { ...normalize(j), ...(await loadExtraOverrides()) };
     return _cache;
   })();
 
