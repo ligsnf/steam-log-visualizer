@@ -109,50 +109,16 @@
               <div id="topBar" class="chart-surface"></div>
             </div>
             <div class="chart-card">
-              <div class="chart-card__title pill" id="lblDonut">Playtime Share</div>
-              <div id="donutWrap" class="chart-surface chart-surface--center"></div>
-            </div>
-            <div class="chart-card">
               <div class="chart-card__title pill" id="lblMonthChart">Playtime by Month</div>
               <div id="monthChart" class="chart-surface"></div>
             </div>
             <div class="chart-card">
               <div class="chart-card__title pill" id="lblDailyHeatmap">Daily Heatmap</div>
               <div id="calendarYear" class="chart-surface"></div>
-            </div>
-          </div>
-
-          <div id="yearSummary" class="summary-grid"></div>
-        </section>
-
-        <section class="panel panel-stack is-hidden" id="sectionC">
-          <div class="panel-header">
-            <div class="filters-bar">
-              <span class="pill" id="lblGameAccount">Account</span>
-              <select id="gameAccountFilter">
-                <option value=""></option>
-              </select>
-              <span class="pill" id="lblGameYear">Year</span>
-              <select id="gameYearFilter">
-                <option value=""></option>
-              </select>
-              <span class="pill" id="lblGameSelect">Game</span>
-              <select id="gameSelect">
-                <option value="">—</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="gameSummaryText" class="overall-text"></div>
-
-          <div class="chart-grid">
-            <div class="chart-card">
-              <div class="chart-card__title pill" id="lblGameMonth">Playtime by Month</div>
-              <div id="gameMonthChart" class="chart-surface"></div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-card__title pill" id="lblGameDailyHeatmap">Daily Heatmap</div>
-              <div id="gameCalendarYear" class="chart-surface"></div>
+              <div id="dayDetail" class="day-detail" aria-live="polite">
+                <p id="dayDetailHint" class="day-detail__hint">Click a day to see per-game playtime.</p>
+                <div id="dayDetailBody" class="day-detail__body is-hidden"></div>
+              </div>
             </div>
           </div>
         </section>

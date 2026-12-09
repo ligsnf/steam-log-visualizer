@@ -9,16 +9,11 @@ const state: { sessions: Session[]; filter: Filters } = {
   filter: {
     account: '',
     gameQuery: '',
-    // Global selection (top)
     appidSelected: '',
     date: '',
     dow: null,
     hour: null,
     year: '',
-    // Per-game (bottom) independent filters
-    accountGame: '',
-    appidGame: '',
-    yearGame: '',
     appidsIncluded: [],
   },
 };

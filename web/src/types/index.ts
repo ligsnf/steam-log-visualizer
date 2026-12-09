@@ -17,16 +17,11 @@ export interface Group {
 export interface Filters {
   account: string;
   gameQuery: string;
-  // Global selection (top)
   appidSelected: string;
   date: string; // YYYY-MM-DD
   dow: number | null; // 0-6
   hour: number | null; // 0-23
   year: number | '';
-  // Per-game (bottom) independent filters
-  accountGame: string;
-  appidGame: string;
-  yearGame: number | '';
   appidsIncluded: string[]; // empty means all
 }
 

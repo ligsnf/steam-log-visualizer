@@ -16,6 +16,7 @@
       "@charts/*": ["web/src/charts/*"],
       "@state/*": ["web/src/state/*"],
       "@utils/*": ["web/src/utils/*"],
+      "@aggregations": ["web/src/aggregations/index.ts"],
       "@aggregations/*": ["web/src/aggregations/*"],
       "@workers/*": ["web/src/workers/*"],
       "@i18n/*": ["web/src/i18n/*"],

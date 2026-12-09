@@ -19,14 +19,9 @@ export function applyStaticLabels(i18n: any) {
     ['lblAccount', 'account'],
     ['lblSummaryYear', 'filtersYear'],
     ['lblTopAll', 'topAll'],
-    ['lblDonut', 'donut'],
     ['lblMonthChart', 'monthChart'],
     ['lblDailyHeatmap', 'dailyHeatmap'],
-    ['lblGameAccount', 'account'],
-    ['lblGameYear', 'filtersYear'],
-    ['lblGameSelect', 'selectGame'],
-    ['lblGameMonth', 'gameMonth'],
-    ['lblGameDailyHeatmap', 'gameDailyHeatmap'],
+    ['dayDetailHint', 'dayDetailHint'],
     ['navDashboard', 'navDashboard'],
     ['navStarMap', 'navStarMap'],
   ];
@@ -72,11 +67,6 @@ export function registerUIEvents(params: {
   const accountFilter = document.getElementById('accountFilter') as HTMLSelectElement;
   const summaryYearFilter = document.getElementById(
     'summaryYearFilter'
-  ) as HTMLSelectElement | null;
-  const gameSelect = document.getElementById('gameSelect') as HTMLSelectElement | null;
-  const gameYearFilter = document.getElementById('gameYearFilter') as HTMLSelectElement | null;
-  const gameAccountFilter = document.getElementById(
-    'gameAccountFilter'
   ) as HTMLSelectElement | null;
 
   const maybeAutoParse = () => {
@@ -156,14 +146,10 @@ export function registerUIEvents(params: {
   };
 
   const asYear = (value: string): Filters['year'] => (value ? Number(value) : '');
-  const asYearGame = (value: string): Filters['yearGame'] => (value ? Number(value) : '');
   const asString = (value: string): string => value || '';
 
   bindSelect(accountFilter, 'account', asString);
   bindSelect(summaryYearFilter, 'year', asYear);
-  bindSelect(gameYearFilter, 'yearGame', asYearGame);
-  bindSelect(gameAccountFilter, 'accountGame', asString);
-  bindSelect(gameSelect, 'appidGame', asString);
 
   if (uploadDrop) {
     const suggestHover = (on: boolean) => {

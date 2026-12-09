@@ -78,21 +78,11 @@ function applySessionsToDashboard(sessions: Session[], opts: { initial: boolean 
   const latestYear = years.length ? years[0] : null;
 
   if (opts.initial) {
-    const defaultYear = (latestYear ?? '') as Filters['year'];
-    AppState.setFilter('year', defaultYear);
-    AppState.setFilter('yearGame', defaultYear as Filters['yearGame']);
-    AppState.setFilter('appidGame', '' as Filters['appidGame']);
-    if (!(AppState.getFilter('accountGame') as string)) {
-      AppState.setFilter('accountGame', (AppState.getFilter('account') as string) || '');
-    }
+    AppState.setFilter('year', (latestYear ?? '') as Filters['year']);
   } else {
     const currentYear = AppState.getFilter('year') as Filters['year'];
     if (typeof currentYear === 'number' && !years.includes(currentYear)) {
       AppState.setFilter('year', (latestYear ?? '') as Filters['year']);
-    }
-    const currentYearGame = AppState.getFilter('yearGame') as Filters['yearGame'];
-    if (typeof currentYearGame === 'number' && !years.includes(currentYearGame)) {
-      AppState.setFilter('yearGame', (latestYear ?? '') as Filters['yearGame']);
     }
   }
 
@@ -101,8 +91,6 @@ function applySessionsToDashboard(sessions: Session[], opts: { initial: boolean 
   if (opts.initial) {
     const sectionB = document.getElementById('sectionB') as HTMLElement | null;
     sectionB?.classList.remove('is-hidden');
-    const sectionC = document.getElementById('sectionC') as HTMLElement | null;
-    sectionC?.classList.remove('is-hidden');
   }
 
   window.render();

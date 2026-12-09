@@ -7,12 +7,14 @@ use([HeatmapChart, CalendarComponent, TooltipComponent, VisualMapComponent, Canv
 export function renderCalendarHeatmapTS(
   el: HTMLElement | null,
   year: number | null,
-  data: [string, number][]
+  data: [string, number][],
+  onDayClick?: (dateKey: string) => void
 ) {
   if (!el) return;
   const chart = (getInstanceByDom(el) as any) || init(el, null, { renderer: 'canvas' });
   if (!year) {
     chart.clear();
+    chart.off('click');
     return;
   }
 
@@ -22,6 +24,7 @@ export function renderCalendarHeatmapTS(
   const dataset = data || [];
   if (!dataset.length) {
     chart.clear();
+    chart.off('click');
     return;
   }
   const maxv = Math.max(0.1, ...dataset.map((d) => d[1]));
@@ -65,4 +68,15 @@ export function renderCalendarHeatmapTS(
     ],
   });
   chart.off('click');
+  if (onDayClick) {
+    chart.on('click', (params: any) => {
+      const arr = Array.isArray(params?.data)
+        ? params.data
+        : Array.isArray(params?.value)
+          ? params.value
+          : null;
+      const dateKey = arr?.[0];
+      if (typeof dateKey === 'string' && dateKey) onDayClick(dateKey);
+    });
+  }
 }

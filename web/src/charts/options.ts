@@ -26,25 +26,41 @@ export const createBarOptionH = (labels: string[], values: number[]) => ({
   series: [{ type: 'bar', data: values.map((v) => +Number(v || 0).toFixed(2)) }],
 });
 
-export const createPieOption = (data: Array<{ value: number; name: string }>) => ({
-  tooltip: { trigger: 'item', formatter: (p: any) => `${p.name}: ${(p.percent || 0).toFixed(1)}%` },
-  legend: { show: false },
-  series: [
-    {
-      type: 'pie',
-      radius: '75%',
-      avoidLabelOverlap: true,
-      label: {
-        show: true,
-        formatter: (p: any) => p.name,
-        overflow: 'truncate',
-        minMargin: 5,
-        backgroundColor: 'transparent',
-        borderColor: 'transparent',
-        color: '#c7d5e0',
-      },
-      labelLine: { show: true, lineStyle: { color: '#8f98a0' } },
-      data,
+export type StackedSeries = { name: string; data: number[]; color?: string };
+
+export const createStackedBarOption = (labels: string[], series: StackedSeries[]) => ({
+  grid: { left: 40, right: 16, top: 48, bottom: 28 },
+  legend: {
+    type: 'scroll',
+    top: 0,
+    textStyle: { color: '#c7d5e0' },
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    formatter: (params: any) => {
+      const rows = Array.isArray(params) ? params : [params];
+      if (!rows.length) return '';
+      const title = rows[0].axisValue || rows[0].name || '';
+      const lines = rows
+        .filter((p: any) => Number(p.value || 0) > 0)
+        .map((p: any) => `${p.marker}${p.seriesName}: ${Number(p.value || 0).toFixed(2)} h`);
+      const total = rows.reduce((sum: number, p: any) => sum + Number(p.value || 0), 0);
+      return [`${title}`, ...lines, `Total: ${total.toFixed(2)} h`].join('<br/>');
     },
-  ],
+  },
+  xAxis: { type: 'category', data: labels },
+  yAxis: {
+    type: 'value',
+    name: 'h',
+    axisLabel: { formatter: (v: any) => Number(v).toFixed(1) },
+  },
+  series: series.map((s) => ({
+    name: s.name,
+    type: 'bar',
+    stack: 'playtime',
+    emphasis: { focus: 'series' },
+    itemStyle: s.color ? { color: s.color } : undefined,
+    data: s.data.map((v) => +Number(v || 0).toFixed(2)),
+  })),
 });

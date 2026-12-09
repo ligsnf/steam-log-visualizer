@@ -19,7 +19,7 @@ use([
   CanvasRenderer,
 ]);
 
-export async function renderGameBarTS(groups: Group[], onSelect?: (appid: string) => void) {
+export async function renderGameBarTS(groups: Group[]) {
   const items = groups
     .map((g) => ({
       name: g.name,
@@ -94,8 +94,4 @@ export async function renderGameBarTS(groups: Group[], onSelect?: (appid: string
   } as const;
   chart.setOption(option as any);
   chart.off('click');
-  chart.on('click', (p: any) => {
-    const appid = p?.data?.appid;
-    if (appid && onSelect) onSelect(appid);
-  });
 }
